@@ -25,6 +25,8 @@ public class Main {
             }
 
             System.out.print("Tipo (1=Red, 2=Hardware, 3=Software): ");
+
+            // EJEMPLO COMPLETO de validación con hasNextInt + continue
             if (!sc.hasNextInt()) {
                 System.out.println("Tipo inválido");
                 return;
@@ -67,28 +69,39 @@ public class Main {
                 continue;
             }
 
+            // Incidencia válida
             totalValidas++;
             sumaMinutos += min;
 
-            if (tipo == 1) totalRed++;
-            else if (tipo == 2) totalHardware++;
-            else totalSoftware++;
+            // TODO A) Conteo por tipo:
+            // - Si tipo == 1 incrementar totalRed
+            // - Si tipo == 2 incrementar totalHardware
+            // - En otro caso (tipo == 3) incrementar totalSoftware
+            // Usa if/else if/else.
 
             String p = ExtraU2Service.prioridad(sev);
-            if (p.equals("P1")) totalP1++;
-            else if (p.equals("P2")) totalP2++;
-            else totalP3++;
+
+            // TODO B) Conteo por prioridad:
+            // - Si p es "P1" incrementar totalP1
+            // - Si p es "P2" incrementar totalP2
+            // - En otro caso (P3) incrementar totalP3
+            // Usa if/else if/else.
 
             String t = ExtraU2Service.clasificarTiempo(min);
-            if (t.equals("CORTO")) totalCorto++;
-            else if (t.equals("MEDIO")) totalMedio++;
-            else totalLargo++;
 
-            if (ExtraU2Service.esAlertaCritica(tipo, sev, visita)) {
-                System.out.println("ALERTA CRÍTICA");
-                alertaCritica = true;
-                break;
-            }
+            // TODO C) Conteo por tiempo:
+            // - Si t es "CORTO" incrementar totalCorto
+            // - Si t es "MEDIO" incrementar totalMedio
+            // - En otro caso (LARGO) incrementar totalLargo
+            // Usa if/else if/else.
+
+            // TODO D) Alerta crítica:
+            // - Usa el método ExtraU2Service.esAlertaCritica(tipo, sev, visita)
+            // - Si regresa true:
+            //   1) Imprime "ALERTA CRÍTICA"
+            //   2) alertaCritica = true
+            //   3) break
+
         }
 
         System.out.println("\n=== RESUMEN FINAL ===");
@@ -105,6 +118,7 @@ public class Main {
 
         double promedio = (totalValidas == 0) ? 0.0 : (sumaMinutos * 1.0 / totalValidas);
         System.out.printf("Promedio minutos: %.2f\n", promedio);
+
         System.out.println("Alerta crítica: " + (alertaCritica ? "SÍ" : "NO"));
     }
 }
