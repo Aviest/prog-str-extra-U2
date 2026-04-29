@@ -14,93 +14,95 @@ public class Main {
         boolean alertaCritica = false;
 
         while (true) {
-            System.out.print("Folio (6 chars) o FIN: ");
+            System.out.print("Folio (6 caracteres) o FIN: ");
             String folio = sc.next();
 
             if (folio.equalsIgnoreCase("FIN")) break;
 
             if (!ExtraU2Service.esFolioValido(folio)) {
-                System.out.println("Folio inválido");
+                System.out.println("Folio invalido");
                 continue;
             }
 
-            System.out.print("Tipo (1=Red, 2=Hardware, 3=Software): ");
-
-            // EJEMPLO COMPLETO de validación con hasNextInt + continue
+            System.out.print("Tipo (1-Red, 2-Hardware, 3-Software): ");
             if (!sc.hasNextInt()) {
-                System.out.println("Tipo inválido");
+                System.out.println("Tipo invalido");
                 return;
             }
             int tipo = sc.nextInt();
 
             if (!ExtraU2Service.esTipoValido(tipo)) {
-                System.out.println("Tipo inválido");
+                System.out.println("Tipo invalido");
                 continue;
             }
 
             System.out.print("Severidad (1..5): ");
             if (!sc.hasNextInt()) {
-                System.out.println("Severidad inválida");
+                System.out.println("Severidad invalida");
                 return;
             }
             int sev = sc.nextInt();
 
             if (!ExtraU2Service.esSeveridadValida(sev)) {
-                System.out.println("Severidad inválida");
+                System.out.println("Severidad invalida");
                 continue;
             }
 
             System.out.print("Requiere visita (true/false): ");
             if (!sc.hasNextBoolean()) {
-                System.out.println("Visita inválida");
+                System.out.println("Visita invalida");
                 return;
             }
             boolean visita = sc.nextBoolean();
 
             System.out.print("Minutos estimados (5..240): ");
             if (!sc.hasNextInt()) {
-                System.out.println("Minutos inválidos");
+                System.out.println("Minutos invalidos");
                 return;
             }
             int min = sc.nextInt();
 
             if (!ExtraU2Service.esMinutoValido(min)) {
-                System.out.println("Minutos inválidos");
+                System.out.println("Minutos invalidos");
                 continue;
             }
 
-            // Incidencia válida
             totalValidas++;
             sumaMinutos += min;
 
-            // TODO A) Conteo por tipo:
-            // - Si tipo == 1 incrementar totalRed
-            // - Si tipo == 2 incrementar totalHardware
-            // - En otro caso (tipo == 3) incrementar totalSoftware
-            // Usa if/else if/else.
+            if (tipo == 1) {
+                totalRed++;
+            } else if (tipo == 2) {
+                totalHardware++;
+            } else {
+                totalSoftware++;
+            }
 
             String p = ExtraU2Service.prioridad(sev);
 
-            // TODO B) Conteo por prioridad:
-            // - Si p es "P1" incrementar totalP1
-            // - Si p es "P2" incrementar totalP2
-            // - En otro caso (P3) incrementar totalP3
-            // Usa if/else if/else.
+            if (p.equals("P1")) {
+                totalP1++;
+            } else if (p.equals("P2")) {
+                totalP2++;
+            } else {
+                totalP3++;
+            }
 
             String t = ExtraU2Service.clasificarTiempo(min);
 
-            // TODO C) Conteo por tiempo:
-            // - Si t es "CORTO" incrementar totalCorto
-            // - Si t es "MEDIO" incrementar totalMedio
-            // - En otro caso (LARGO) incrementar totalLargo
-            // Usa if/else if/else.
+            if (t.equals("CORTO")) {
+                totalCorto++;
+            } else if (t.equals("MEDIO")) {
+                totalMedio++;
+            } else {
+                totalLargo++;
+            }
 
-            // TODO D) Alerta crítica:
-            // - Usa el método ExtraU2Service.esAlertaCritica(tipo, sev, visita)
-            // - Si regresa true:
-            //   1) Imprime "ALERTA CRÍTICA"
-            //   2) alertaCritica = true
-            //   3) break
+            if (ExtraU2Service.esAlertaCritica(tipo, sev, visita)) {
+                System.out.println("ALERTA CRÍTICA");
+                alertaCritica = true;
+                break;
+            }
 
         }
 
